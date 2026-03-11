@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+@plugin 'lightswind/plugin';
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+  --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Mobile-first responsive root scaling */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}
+@media (min-width: 481px) and (max-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1025px) {
+  html {
+    font-size: 17px;
+  }
+}
